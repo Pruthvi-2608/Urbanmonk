@@ -11,23 +11,28 @@ declare global {
 }
 
 export function initUrbanMonkExperience() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = false;
   gsap.registerPlugin(ScrollTrigger);
 
   // 1. Lenis smooth inertial scrolling synced with GSAP ScrollTrigger
-  const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    touchMultiplier: 1.35,
-  });
-  window.__umLenis = lenis;
+  let lenis: Lenis | undefined;
+  try {
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.35,
+    });
+    window.__umLenis = lenis;
 
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-  });
-  gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis?.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } catch {
+    // Fallback to native scrolling if Lenis initialization fails
+  }
 
   // Smooth anchor scrolling
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
@@ -37,14 +42,18 @@ export function initUrbanMonkExperience() {
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target as HTMLElement, { offset: -74 });
+        if (lenis) {
+          lenis.scrollTo(target as HTMLElement, { offset: -70 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
     });
   });
 
   // Header elevation on scroll
   const header = document.getElementById('site-header');
-  if (header) {
+  if (header && lenis) {
     lenis.on('scroll', ({ scroll: y }: { scroll: number }) => {
       if (y > 24) {
         header.classList.add('shadow-sm', 'bg-[#F1EAD8]/95');
@@ -55,63 +64,62 @@ export function initUrbanMonkExperience() {
   }
 
   // 2. Motion scroll-linked top progress ribbon
-  const progressBar = document.getElementById('scroll-progress');
-  if (progressBar && !prefersReducedMotion) {
-    scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
+  try {
+    const progressBar = document.getElementById('scroll-progress');
+    if (progressBar) {
+      scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
+    }
+  } catch {
+    // Non-blocking
   }
 
-  // Interactive widgets work regardless of reduced motion
-  initHeroSceneSwitcher(prefersReducedMotion);
-  initRitualDial(prefersReducedMotion);
-  initSpacesExplorer(prefersReducedMotion);
-  initMenuAndTable(prefersReducedMotion);
+  // Interactive widgets & mobile drawer
+  initMobileNavDrawer(reduced);
+  initHeroSceneSwitcher(reduced);
+  initRitualDial(reduced);
+  initSpacesExplorer(reduced);
+  initMenuAndTable(reduced);
   initExperienceDeck();
-  initGalleryAndLightbox(prefersReducedMotion);
-  initReviewsCarousel(prefersReducedMotion);
-  initFaqAccordion(prefersReducedMotion);
-  initBookingModal(lenis, prefersReducedMotion);
-
-  if (prefersReducedMotion) return;
+  initGalleryAndLightbox(reduced);
+  initReviewsCarousel(reduced);
+  initFaqAccordion(reduced);
+  if (lenis) {
+    initBookingModal(lenis, reduced);
+  } else {
+    initBookingModal(undefined, reduced);
+  }
 
   // 3. Motion tactile spring hover/press on buttons
-  document.querySelectorAll<HTMLElement>('.motion-btn').forEach((btn) => {
-    hover(btn, () => {
-      animate(btn, { y: -2, scale: 1.015 }, { duration: 0.22, ease: 'easeOut' });
-      return () => animate(btn, { y: 0, scale: 1 }, { duration: 0.2, ease: 'easeOut' });
+  try {
+    document.querySelectorAll<HTMLElement>('.motion-btn').forEach((btn) => {
+      hover(btn, () => {
+        animate(btn, { y: -2, scale: 1.015 }, { duration: 0.22, ease: 'easeOut' });
+        return () => animate(btn, { y: 0, scale: 1 }, { duration: 0.2, ease: 'easeOut' });
+      });
+      press(btn, () => {
+        animate(btn, { scale: 0.97 }, { duration: 0.1 });
+        return () => animate(btn, { scale: 1 }, { duration: 0.16 });
+      });
     });
-    press(btn, () => {
-      animate(btn, { scale: 0.97 }, { duration: 0.1 });
-      return () => animate(btn, { scale: 1 }, { duration: 0.16 });
-    });
-  });
+  } catch {
+    // Non-blocking
+  }
 
-  // 4. Hero entrance + GSAP continuous-line ink drawing animation
+  // 4. Hero entrance choreography
   const heroItems = gsap.utils.toArray<HTMLElement>('.hero-stagger');
   if (heroItems.length > 0) {
     gsap.fromTo(
       heroItems,
-      { opacity: 0, y: 24 },
+      { opacity: 0, y: 20 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.8,
-        stagger: 0.09,
+        duration: 0.72,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       }
     );
-  }
-
-  // 4. Scroll-triggered reveals for editorial blocks + staggered grids + gentle hero image breathe
-  const heroImg = document.getElementById('hero-showcase-img');
-  if (heroImg) {
-    gsap.to(heroImg, {
-      scale: 1.045,
-      duration: 9,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-    });
   }
 
   gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
@@ -178,6 +186,33 @@ export function initUrbanMonkExperience() {
       }
     );
   }
+}
+
+function initMobileNavDrawer(reduced: boolean) {
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+  if (!toggle || !drawer) return;
+
+  function setDrawer(open: boolean) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    drawer?.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    if (open && !reduced && drawer) {
+      animate(drawer, { opacity: [0, 1], y: [-10, 0] }, { duration: 0.24, ease: 'easeOut' });
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    const isOpen = !drawer.classList.contains('hidden');
+    setDrawer(!isOpen);
+  });
+
+  drawer.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setDrawer(false));
+  });
 }
 
 function initHeroSceneSwitcher(reduced: boolean) {
@@ -488,6 +523,30 @@ function initMenuAndTable(reduced: boolean) {
 
   stage?.addEventListener('mouseenter', stopAutoRotate);
   stage?.addEventListener('mouseleave', startAutoRotate);
+
+  // Mobile-first touch swipe support on the Menu Book stage
+  let touchStartX = 0;
+  stage?.addEventListener(
+    'touchstart',
+    (e) => {
+      touchStartX = e.changedTouches[0]?.clientX || 0;
+      stopAutoRotate();
+    },
+    { passive: true }
+  );
+  stage?.addEventListener(
+    'touchend',
+    (e) => {
+      const endX = e.changedTouches[0]?.clientX || 0;
+      const diff = endX - touchStartX;
+      if (Math.abs(diff) > 42) {
+        renderChapters(activeChapter + (diff < 0 ? 1 : -1), diff < 0 ? 1 : -1);
+      }
+      startAutoRotate();
+    },
+    { passive: true }
+  );
+
   startAutoRotate();
 
   // Interactive "Your Mountain Table" Wishlist Tray
@@ -560,41 +619,15 @@ function initMenuAndTable(reduced: boolean) {
 
 function initExperienceDeck() {
   const track = document.getElementById('exp-marquee-track');
-  const wrap = document.getElementById('exp-marquee-wrap');
   const toggleBtn = document.getElementById('exp-toggle-play');
   if (!track) return;
 
-  // Automatic Left-to-Right continuous photo marquee (-50% -> 0%)
-  const tween = gsap.fromTo(
-    track,
-    { xPercent: -50 },
-    {
-      xPercent: 0,
-      duration: 24,
-      ease: 'none',
-      repeat: -1,
-    }
-  );
-  tween.play();
-
   let manualPaused = false;
-
-  wrap?.addEventListener('mouseenter', () => {
-    if (!manualPaused) tween.pause();
-  });
-  wrap?.addEventListener('mouseleave', () => {
-    if (!manualPaused) tween.resume();
-  });
 
   toggleBtn?.addEventListener('click', () => {
     manualPaused = !manualPaused;
-    if (manualPaused) {
-      tween.pause();
-      toggleBtn.textContent = 'Play Reel';
-    } else {
-      tween.resume();
-      toggleBtn.textContent = 'Pause Reel';
-    }
+    track.classList.toggle('is-paused', manualPaused);
+    toggleBtn.textContent = manualPaused ? 'Play Reel' : 'Pause Reel';
   });
 }
 
@@ -724,7 +757,7 @@ function initFaqAccordion(reduced: boolean) {
   });
 }
 
-function initBookingModal(lenis: Lenis, reduced: boolean) {
+function initBookingModal(lenis: Lenis | undefined, reduced: boolean) {
   const modal = document.getElementById('booking-modal');
   const card = document.getElementById('booking-modal-card');
   const closeBtn = document.getElementById('close-booking-modal');
@@ -739,7 +772,7 @@ function initBookingModal(lenis: Lenis, reduced: boolean) {
     }
     modal.classList.remove('hidden');
     modal.classList.add('flex');
-    lenis.stop();
+    lenis?.stop();
     if (!reduced) {
       animate(card, { opacity: [0, 1], scale: [0.95, 1], y: [14, 0] }, { duration: 0.28, ease: 'easeOut' });
     }
@@ -749,7 +782,7 @@ function initBookingModal(lenis: Lenis, reduced: boolean) {
     if (!modal) return;
     modal.classList.add('hidden');
     modal.classList.remove('flex');
-    lenis.start();
+    lenis?.start();
   }
 
   document.querySelectorAll<HTMLElement>('[data-open-booking]').forEach((el) => {

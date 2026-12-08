@@ -3,12 +3,12 @@ import { MENU_CHAPTERS, SITE } from '../data/urbanmonk';
 import Icon from './Icon.astro';
 ---
 
-<section id="menu" class="cream-texture py-16 md:py-22 border-b border-[#2A241E]/10 overflow-x-hidden scroll-mt-20">
+<section id="menu" class="cream-texture py-12 md:py-22 border-b border-[#2A241E]/10 overflow-x-hidden scroll-mt-16 md:scroll-mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Top Compact Header + Chapter Selector Dots/Pills -->
-    <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+    <!-- Top Compact Header + Mobile-First Swipeable Chapter Pills -->
+    <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 md:mb-8">
       <div>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C84B2F] mb-1.5">
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C84B2F] mb-1">
           Cooked Fresh at 7,000 ft · {SITE.hours}
         </p>
         <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#2A241E] leading-[0.96]">
@@ -16,12 +16,12 @@ import Icon from './Icon.astro';
         </h2>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
         {MENU_CHAPTERS.map((ch, idx) => (
           <button
             type="button"
             data-menu-tab={idx}
-            class={`px-3 py-1.5 rounded-full border text-[11px] font-semibold transition-all cursor-pointer ${
+            class={`shrink-0 px-3.5 py-2 rounded-full border text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
               idx === 0
                 ? 'bg-[#333024] text-[#F8F4EA] border-[#333024]'
                 : 'bg-[#F8F4EA] text-[#2A241E] border-[#2A241E]/15 hover:border-[#C84B2F]'
@@ -179,7 +179,7 @@ import Icon from './Icon.astro';
                           data-add-dish
                           data-dish-name={dish.name}
                           data-dish-price={numericPrice}
-                          class="shrink-0 rounded-full border border-[#2A241E]/20 bg-[#F1EAD8] hover:bg-[#C84B2F] hover:text-[#F8F4EA] hover:border-[#C84B2F] px-2.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer"
+                          class="shrink-0 rounded-full border border-[#2A241E]/20 bg-[#F1EAD8] hover:bg-[#C84B2F] hover:text-[#F8F4EA] hover:border-[#C84B2F] px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer"
                         >
                           + Add
                         </button>

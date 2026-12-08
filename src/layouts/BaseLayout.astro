@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import BookingModal from '../components/BookingModal.astro';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../data/urbanmonk';
 
 interface Props {
@@ -32,7 +33,7 @@ const { title = SITE.fullTitle, description = SITE.description } = Astro.props;
       rel="stylesheet"
     />
   </head>
-  <body id="top" class="paper-texture text-[#2A241E] font-body antialiased min-h-screen flex flex-col">
+  <body id="top" class="paper-texture text-[#2A241E] font-body antialiased min-h-screen flex flex-col pb-16 md:pb-0">
     <!-- Motion-driven warm terracotta scroll progress ribbon -->
     <div
       id="scroll-progress"
@@ -40,28 +41,64 @@ const { title = SITE.fullTitle, description = SITE.description } = Astro.props;
     ></div>
 
     <Navbar />
-    <main class="flex-grow w-full pt-[74px]">
+    <main class="flex-grow w-full pt-[64px] md:pt-[74px]">
       <slot />
     </main>
     <Footer />
     <BookingModal />
 
-    <!-- Floating cozy quick WhatsApp / Call pill -->
+    <!-- Desktop & Tablet Floating WhatsApp Button -->
     <a
       href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent('Hi Urban Monk Manali! I would like to enquire about Glass Cabins / Cafe Table reservation.')}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Message Urban Monk on WhatsApp"
-      class="motion-btn fixed bottom-5 right-5 z-40 w-13 h-13 rounded-full bg-[#333024] hover:bg-[#C84B2F] text-[#F8F4EA] border border-[#F8F4EA]/25 shadow-xl flex items-center justify-center transition-colors"
+      class="motion-btn fixed bottom-20 right-4 md:bottom-5 md:right-5 z-40 w-12 h-12 md:w-13 md:h-13 rounded-full bg-[#333024] hover:bg-[#C84B2F] text-[#F8F4EA] border border-[#F8F4EA]/25 shadow-xl flex items-center justify-center transition-colors"
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-      </svg>
+      <Icon name="whatsapp" size={22} />
     </a>
+
+    <!-- Mobile-First Sticky Bottom Action Dock -->
+    <div
+      class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#F1EAD8]/95 backdrop-blur-md border-t border-[#2A241E]/15 px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-6px_24px_rgba(36,33,26,0.08)]"
+    >
+      <a
+        href="#menu"
+        class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-semibold uppercase tracking-wider text-[#2A241E]"
+      >
+        <Icon name="coffee" size={16} class="text-[#545136] mb-0.5" />
+        <span>Menu</span>
+      </a>
+      <a
+        href="#spaces"
+        class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-semibold uppercase tracking-wider text-[#2A241E]"
+      >
+        <Icon name="mountain" size={16} class="text-[#545136] mb-0.5" />
+        <span>Cabins</span>
+      </a>
+      <button
+        type="button"
+        data-open-booking
+        class="flex-[1.5] rounded-full bg-[#C84B2F] text-[#F8F4EA] py-2.5 px-4 text-xs font-semibold tracking-wide shadow-sm cursor-pointer"
+      >
+        Book a Pause
+      </button>
+      <a
+        href={SITE.phoneHref}
+        class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-semibold uppercase tracking-wider text-[#2A241E]"
+      >
+        <Icon name="phone" size={16} class="text-[#C84B2F] mb-0.5" />
+        <span>Call</span>
+      </a>
+    </div>
 
     <script>
       import { initUrbanMonkExperience } from '../scripts/experience';
-      initUrbanMonkExperience();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUrbanMonkExperience);
+      } else {
+        initUrbanMonkExperience();
+      }
     </script>
   </body>
 </html>

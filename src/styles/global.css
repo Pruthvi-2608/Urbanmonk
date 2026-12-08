@@ -106,3 +106,39 @@ html.lenis body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Guaranteed GPU-accelerated Left-to-Right auto-sliding Experiences reel */
+@keyframes um-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.um-marquee-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: um-marquee-ltr 26s linear infinite;
+}
+
+.um-marquee-wrap:hover .um-marquee-ltr,
+.um-marquee-ltr.is-paused {
+  animation-play-state: paused;
+}
+
+/* Gentle continuous ambient breathe for hero architectural showcase */
+@keyframes um-hero-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.um-hero-breathe {
+  animation: um-hero-breathe 11s ease-in-out infinite;
+}
