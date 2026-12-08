@@ -1,0 +1,275 @@
+---
+import { MENU_CHAPTERS, SITE } from '../data/urbanmonk';
+import Icon from './Icon.astro';
+---
+
+<section id="menu" class="cream-texture py-16 md:py-22 border-b border-[#2A241E]/10 overflow-x-hidden scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Top Compact Header + Chapter Selector Dots/Pills -->
+    <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C84B2F] mb-1.5">
+          Cooked Fresh at 7,000 ft · {SITE.hours}
+        </p>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#2A241E] leading-[0.96]">
+          The Urban Monk <span class="italic text-[#C84B2F]">Menu</span>
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        {MENU_CHAPTERS.map((ch, idx) => (
+          <button
+            type="button"
+            data-menu-tab={idx}
+            class={`px-3 py-1.5 rounded-full border text-[11px] font-semibold transition-all cursor-pointer ${
+              idx === 0
+                ? 'bg-[#333024] text-[#F8F4EA] border-[#333024]'
+                : 'bg-[#F8F4EA] text-[#2A241E] border-[#2A241E]/15 hover:border-[#C84B2F]'
+            }`}
+          >
+            {ch.code}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Card Centered Coverflow Carousel (strictly contained inside viewport width) -->
+  <div id="menu-book-stage" class="relative w-full max-w-[1400px] mx-auto px-4 sm:px-6 overflow-hidden">
+    <!-- Left Floating Circular Arrow -->
+    <button
+      type="button"
+      id="menu-book-prev"
+      aria-label="Previous menu chapter"
+      class="hidden md:flex absolute left-4 lg:left-[calc(50%-340px)] top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#FAF6EE] border border-[#2A241E]/15 shadow-lg hover:bg-[#C84B2F] hover:text-[#F8F4EA] hover:border-[#C84B2F] text-[#2A241E] items-center justify-center transition-colors cursor-pointer"
+    >
+      <Icon name="arrow-left" size={17} />
+    </button>
+
+    <!-- Right Floating Circular Arrow -->
+    <button
+      type="button"
+      id="menu-book-next"
+      aria-label="Next menu chapter"
+      class="hidden md:flex absolute right-4 lg:right-[calc(50%-340px)] top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#FAF6EE] border border-[#2A241E]/15 shadow-lg hover:bg-[#C84B2F] hover:text-[#F8F4EA] hover:border-[#C84B2F] text-[#2A241E] items-center justify-center transition-colors cursor-pointer"
+    >
+      <Icon name="arrow-right" size={17} />
+    </button>
+
+    <!-- 3-Slot Flex Stage: Full-width symmetric wing cards clipped cleanly inside overflow-hidden -->
+    <div id="menu-book-track" class="flex items-center justify-center gap-5 lg:gap-6 py-3">
+      {MENU_CHAPTERS.map((chapter, cIdx) => {
+        const total = MENU_CHAPTERS.length;
+        const initialSlot =
+          cIdx === 0
+            ? 'center'
+            : cIdx === 1
+              ? 'right'
+              : cIdx === total - 1
+                ? 'left'
+                : 'hidden';
+
+        const slotClasses =
+          initialSlot === 'center'
+            ? 'order-2 w-full md:w-[540px] lg:w-[620px] shrink-0 opacity-100 scale-100 z-20 shadow-[0_18px_45px_-18px_rgba(42,36,30,0.22)]'
+            : initialSlot === 'left'
+              ? 'hidden md:block order-1 md:w-[440px] lg:w-[490px] shrink-0 opacity-45 hover:opacity-75 scale-[0.94] z-10 cursor-pointer select-none'
+              : initialSlot === 'right'
+                ? 'hidden md:block order-3 md:w-[440px] lg:w-[490px] shrink-0 opacity-45 hover:opacity-75 scale-[0.94] z-10 cursor-pointer select-none'
+                : 'hidden';
+
+        return (
+          <article
+            data-menu-chapter={cIdx}
+            class={`rounded-[24px] border border-[#2A241E]/12 bg-[#FAF6EE] p-5 sm:p-7 relative overflow-hidden transition-all duration-500 ${slotClasses}`}
+          >
+            <!-- Delicate Top-Left Botanical Sketch -->
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 40 40"
+              fill="none"
+              class="absolute top-4 left-4 text-[#2A241E]/25 pointer-events-none"
+              aria-hidden="true"
+            >
+              <path d="M10 34 C14 22 18 14 22 6" stroke="currentColor" stroke-width="1.1" />
+              <ellipse cx="14" cy="18" rx="5" ry="2.5" transform="rotate(-35 14 18)" stroke="currentColor" stroke-width="1" />
+              <ellipse cx="22" cy="14" rx="5" ry="2.5" transform="rotate(25 22 14)" stroke="currentColor" stroke-width="1" />
+            </svg>
+
+            <!-- Editorial Chapter Header -->
+            <header class="text-center pb-4 mb-5 border-b border-[#2A241E]/10">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#685E52]">
+                {chapter.code} <span class="text-[#C84B2F] mx-1">✦</span> {chapter.pageLabel}
+              </p>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#2A241E] mt-1 leading-tight">
+                {chapter.title}
+              </h3>
+              <p class="text-[11px] sm:text-xs text-[#685E52] mt-1 max-w-sm mx-auto truncate">
+                {chapter.subtitle}
+              </p>
+              <div class="mt-2.5 flex items-center justify-center gap-2 text-[#C84B2F]/60">
+                <span class="w-10 h-[1px] bg-[#2A241E]/15"></span>
+                <span class="text-[9px]">◆</span>
+                <span class="w-10 h-[1px] bg-[#2A241E]/15"></span>
+              </div>
+            </header>
+
+            <!-- 3 Compact Alternating Dish Rows (Matches Reference 2 Proportion) -->
+            <div class="space-y-5">
+              {chapter.items.map((dish, dIdx) => {
+                const isEven = dIdx % 2 === 0;
+                const numericPrice = dish.price.replace(/[^0-9]/g, '');
+                return (
+                  <div
+                    class={`flex items-center gap-4 ${
+                      isEven ? '' : 'flex-row-reverse'
+                    }`}
+                  >
+                    <!-- Organic Splash Medallion -->
+                    <div class="shrink-0 flex flex-col items-center relative">
+                      <div class="relative w-20 h-20 sm:w-22 sm:h-22 flex items-center justify-center">
+                        <svg
+                          viewBox="0 0 140 140"
+                          class="absolute inset-0 w-full h-full pointer-events-none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M28 52 C18 34 38 14 62 20 C76 12 106 18 114 40 C128 54 124 88 108 104 C98 124 62 126 42 114 C20 104 14 74 28 52 Z"
+                            fill={isEven ? '#3B281E' : '#963A26'}
+                            opacity="0.92"
+                          />
+                          <circle cx="18" cy="36" r="3" fill="#C84B2F" opacity="0.65" />
+                          <circle cx="122" cy="96" r="3.5" fill="#545136" opacity="0.65" />
+                        </svg>
+
+                        <img
+                          src={dish.image}
+                          alt={dish.name}
+                          loading="lazy"
+                          class="relative z-10 w-[62px] h-[62px] sm:w-[68px] sm:h-[68px] rounded-full object-cover border-2 border-[#FAF6EE] shadow-md"
+                        />
+                      </div>
+
+                      {dish.badge && (
+                        <span class="mt-0.5 rounded-full bg-[#3B281E] text-[#FAF6EE] text-[8px] font-semibold uppercase tracking-[0.14em] px-2 py-0.5 whitespace-nowrap">
+                          {dish.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <!-- Dish Name + Dotted Leader + Price + Description -->
+                    <div class="flex-1 min-w-0">
+                      <div class={`flex items-baseline gap-2 ${isEven ? '' : 'flex-row-reverse'}`}>
+                        <h4 class="font-editorial text-lg sm:text-xl font-semibold text-[#2A241E] leading-snug sm:whitespace-nowrap">
+                          {dish.name}
+                        </h4>
+                        <span class="flex-1 border-b border-dotted border-[#2A241E]/30 min-w-[12px]"></span>
+                        <span class="font-editorial text-lg sm:text-xl font-bold text-[#2A241E] shrink-0">
+                          {dish.price}
+                        </span>
+                      </div>
+
+                      <div class={`mt-1 flex items-center justify-between gap-2 ${isEven ? '' : 'flex-row-reverse text-right'}`}>
+                        <p class="text-[11px] sm:text-xs text-[#685E52] leading-snug line-clamp-2">
+                          {dish.description}
+                        </p>
+                        <button
+                          type="button"
+                          data-add-dish
+                          data-dish-name={dish.name}
+                          data-dish-price={numericPrice}
+                          class="shrink-0 rounded-full border border-[#2A241E]/20 bg-[#F1EAD8] hover:bg-[#C84B2F] hover:text-[#F8F4EA] hover:border-[#C84B2F] px-2.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer"
+                        >
+                          + Add
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Mobile & Auto-Play Indicator Dots -->
+    <div class="flex items-center justify-center gap-3 mt-4">
+      <button
+        type="button"
+        id="menu-book-prev-mobile"
+        aria-label="Previous menu page"
+        class="md:hidden w-9 h-9 rounded-full bg-[#FAF6EE] border border-[#2A241E]/20 flex items-center justify-center text-[#2A241E]"
+      >
+        <Icon name="arrow-left" size={15} />
+      </button>
+
+      <div class="flex items-center gap-2">
+        {MENU_CHAPTERS.map((_, idx) => (
+          <button
+            type="button"
+            data-menu-dot={idx}
+            aria-label={`Menu chapter ${idx + 1}`}
+            class={`h-2 rounded-full transition-all cursor-pointer ${
+              idx === 0 ? 'w-6 bg-[#C84B2F]' : 'w-2 bg-[#2A241E]/25'
+            }`}
+          ></button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        id="menu-book-next-mobile"
+        aria-label="Next menu page"
+        class="md:hidden w-9 h-9 rounded-full bg-[#FAF6EE] border border-[#2A241E]/20 flex items-center justify-center text-[#2A241E]"
+      >
+        <Icon name="arrow-right" size={15} />
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Mountain Table Tray -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      id="table-tray"
+      class="hidden mt-6 rounded-3xl border border-[#C84B2F]/35 bg-[#F1EAD8] p-5 shadow-md"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C84B2F]">Your Mountain Table</span>
+            <span class="rounded-full bg-[#2A241E] text-[#F8F4EA] text-[11px] font-semibold px-2.5 py-0.5">
+              <span id="table-tray-count">0 items</span>
+            </span>
+          </div>
+          <div id="table-tray-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <div class="text-right mr-2">
+            <span class="block text-[10px] uppercase tracking-widest text-[#685E52]">Est. Total</span>
+            <span id="table-tray-total" class="font-editorial text-3xl font-semibold text-[#2A241E]">₹0</span>
+          </div>
+          <button
+            type="button"
+            id="table-tray-clear"
+            class="text-xs font-semibold text-[#685E52] hover:text-[#2A241E] underline underline-offset-4 px-2 py-2 cursor-pointer"
+          >
+            Clear
+          </button>
+          <a
+            id="table-tray-whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="motion-btn inline-flex items-center gap-2 rounded-full bg-[#C84B2F] hover:bg-[#B23E24] text-[#F8F4EA] text-xs sm:text-sm font-semibold px-5 py-3 shadow-sm transition-colors"
+          >
+            <Icon name="whatsapp" size={16} />
+            <span>Send Table Order to Cafe</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

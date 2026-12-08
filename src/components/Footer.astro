@@ -1,0 +1,118 @@
+---
+import Icon from './Icon.astro';
+import UrbanMonkLogo from './UrbanMonkLogo.astro';
+import { SITE } from '../data/urbanmonk';
+---
+
+<footer class="cedar-texture text-[#F1EAD8] border-t border-[#F8F4EA]/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 grid grid-cols-1 md:grid-cols-12 gap-12">
+    <!-- Left Editorial Inquiry Column (Rennoki-inspired) -->
+    <div class="md:col-span-5 space-y-6">
+      <div class="flex items-center gap-3.5">
+        <UrbanMonkLogo size={46} />
+        <div>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium tracking-tight leading-none text-[#F8F4EA]">
+            Ready to <span class="italic text-[#E06D44]">Pause?</span>
+          </h2>
+        </div>
+      </div>
+
+      <p class="text-sm text-[#F1EAD8]/75 leading-relaxed max-w-md">
+        Reserve a stargazing glass cabin or ask our hosts to hold a sunset window table. Drop your phone or date idea and open WhatsApp directly with our Nasogi team.
+      </p>
+
+      <form id="footer-quick-form" class="flex items-center border-b border-[#F1EAD8]/30 focus-within:border-[#E06D44] pb-2.5 max-w-md transition-colors">
+        <input
+          type="text"
+          name="note"
+          placeholder="e.g. Jacuzzi Cabin · Dec 20–22 (2 guests)"
+          class="w-full bg-transparent text-sm text-[#F8F4EA] placeholder:text-[#F1EAD8]/45 focus:outline-none pr-3"
+        />
+        <button
+          type="submit"
+          class="shrink-0 text-xs font-semibold uppercase tracking-[0.18em] text-[#E06D44] hover:text-[#F8F4EA] transition-colors cursor-pointer"
+        >
+          Ask Hosts →
+        </button>
+      </form>
+
+      <div class="flex items-center gap-3 pt-2">
+        <a
+          href={SITE.instagramCafe}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Urban Monk Cafe Instagram"
+          class="w-10 h-10 rounded-full border border-[#F1EAD8]/20 hover:border-[#E06D44] hover:text-[#E06D44] flex items-center justify-center transition-colors"
+        >
+          <Icon name="instagram" size={17} />
+        </a>
+        <a
+          href={SITE.instagramCabins}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Glass Cabins Manali Instagram"
+          class="px-3.5 h-10 rounded-full border border-[#F1EAD8]/20 hover:border-[#E06D44] hover:text-[#E06D44] flex items-center gap-1.5 text-xs font-medium transition-colors"
+        >
+          <Icon name="instagram" size={14} />
+          <span>@glasscabinsmanali</span>
+        </a>
+        <a
+          href={SITE.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Google Maps Location"
+          class="w-10 h-10 rounded-full border border-[#F1EAD8]/20 hover:border-[#E06D44] hover:text-[#E06D44] flex items-center justify-center transition-colors"
+        >
+          <Icon name="map-pin" size={17} />
+        </a>
+      </div>
+    </div>
+
+    <!-- Middle Explore Links -->
+    <div class="md:col-span-3 md:col-start-7 space-y-4">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E06D44]">Explore</p>
+      <ul class="space-y-2.5 font-editorial text-2xl text-[#F8F4EA]/90">
+        <li><a href="#philosophy" class="hover:text-[#E06D44] transition-colors">Philosophy</a></li>
+        <li><a href="#spaces" class="hover:text-[#E06D44] transition-colors">Glass Cabins</a></li>
+        <li><a href="#menu" class="hover:text-[#E06D44] transition-colors">Cafe &amp; Menu</a></li>
+        <li><a href="#experiences" class="hover:text-[#E06D44] transition-colors">Experiences</a></li>
+        <li><a href="#gallery" class="hover:text-[#E06D44] transition-colors">Hill Postcards</a></li>
+        <li><a href="#faq" class="hover:text-[#E06D44] transition-colors">Arrival &amp; FAQ</a></li>
+      </ul>
+    </div>
+
+    <!-- Right Visit & Hours -->
+    <div class="md:col-span-3 space-y-6">
+      <div class="space-y-2">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E06D44]">Visit Us</p>
+        <p class="text-sm text-[#F8F4EA]/90 leading-relaxed">
+          {SITE.address}
+        </p>
+        <a href={SITE.phoneHref} class="inline-block text-sm font-medium text-[#F1EAD8]/80 hover:text-[#E06D44] transition-colors pt-1">
+          {SITE.phoneDisplay}
+        </a>
+        <span class="block text-xs text-[#F1EAD8]/55">Alt: {SITE.secondaryPhone}</span>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E06D44]">Cafe Hours</p>
+        <p class="text-sm text-[#F8F4EA]/90">Mon – Sun</p>
+        <p class="text-sm text-[#F1EAD8]/70">{SITE.hours}</p>
+        <p class="text-xs text-[#F1EAD8]/55 pt-1">{SITE.checkInOut}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Attribution Bar -->
+  <div class="border-t border-[#F1EAD8]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F1EAD8]/60">
+      <p>© {new Date().getFullYear()} Urban Monk — Highest Cafe &amp; Glass Cabins, Manali.</p>
+      <p class="font-editorial italic text-sm text-[#F1EAD8]/70 tracking-wide">
+        HIGHEST CAFE &amp; STARGAZING CABINS · NASOGI
+      </p>
+      <p>
+        A Website demo by <a href="https://widox.in" target="_blank" rel="noopener noreferrer" class="text-[#E06D44] hover:text-[#F8F4EA] underline underline-offset-4 transition-colors">Widox</a>
+      </p>
+    </div>
+  </div>
+</footer>

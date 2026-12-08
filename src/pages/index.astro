@@ -1,0 +1,725 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuBookDeck from '../components/MenuBookDeck.astro';
+import LineArt from '../components/LineArt.astro';
+import Icon from '../components/Icon.astro';
+import {
+  SITE,
+  RITUAL_MOMENTS,
+  SPACES,
+  EXPERIENCES,
+  GUEST_REVIEWS,
+  GALLERY_PHOTOS,
+  FAQS,
+} from '../data/urbanmonk';
+---
+
+<BaseLayout>
+  <!-- 1. HERO: Reference 1 Split Architecture + 4-Column Dark Cedar Anchor Bar -->
+  <section class="relative overflow-hidden pt-8 sm:pt-12 pb-12 md:pb-16 border-b border-[#2A241E]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Editorial Column (~45%) -->
+        <div class="lg:col-span-5 space-y-5">
+          <p class="hero-stagger text-[11px] font-semibold uppercase tracking-[0.26em] text-[#545136]">
+            Highest Cafe &amp; Glass Cabins · Nasogi, Manali
+          </p>
+
+          <h1 class="hero-stagger font-editorial text-5xl sm:text-6xl xl:text-[72px] font-semibold tracking-tight leading-[0.96] text-[#2A241E]">
+            Good Coffee.
+            <span class="block italic text-[#C84B2F] font-semibold mt-1">Quiet Ridge.</span>
+          </h1>
+
+          <p class="hero-stagger text-sm sm:text-base text-[#685E52] leading-relaxed max-w-md">
+            Wild Himalayan brews, wood-fired comfort, and private stargazing jacuzzi cabins—perched above Old Manali’s apple orchards.
+          </p>
+
+          <div class="hero-stagger flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#menu"
+              class="motion-btn inline-flex items-center justify-center rounded-full bg-[#333024] hover:bg-[#C84B2F] text-[#F8F4EA] text-xs sm:text-sm font-semibold px-6 py-3.5 shadow-sm transition-colors"
+            >
+              View Cafe Menu
+            </a>
+            <button
+              type="button"
+              data-open-booking
+              data-booking-preset="Jacuzzi Glass Cabin Stay"
+              class="motion-btn inline-flex items-center justify-center rounded-full border border-[#2A241E]/30 bg-[#F8F4EA]/75 hover:border-[#C84B2F] hover:text-[#C84B2F] text-[#2A241E] text-xs sm:text-sm font-semibold px-6 py-3.5 transition-colors cursor-pointer"
+            >
+              Reserve a Cabin
+            </button>
+          </div>
+
+          <div class="hero-stagger flex items-center gap-2.5 pt-2 text-xs text-[#685E52]">
+            <Icon name="star" size={14} class="text-[#C84B2F]" />
+            <span><strong class="text-[#2A241E]">{SITE.ratingGoogle}</strong> ({SITE.reviewsCountGoogle} Google Reviews)</span>
+            <span class="text-[#2A241E]/30">·</span>
+            <span>{SITE.award}</span>
+          </div>
+        </div>
+
+        <!-- Right Sunlit Architectural Photo Showcase (~55%) -->
+        <div class="hero-stagger lg:col-span-7 relative">
+          <div class="relative overflow-hidden rounded-[28px] border border-[#2A241E]/10 shadow-xl aspect-[16/11] bg-[#24211A]">
+            <img
+              id="hero-showcase-img"
+              src="/images/cafe/gmap-01.jpg"
+              alt="Urban Monk Highest Cafe glass exterior with circular Monk logo in Nasogi, Manali"
+              class="w-full h-full object-cover transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24211A]/50 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Interactive Hero Scene Switcher (clean corner pill) -->
+            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+              <span id="hero-showcase-label" class="text-xs font-medium text-[#F8F4EA] bg-[#24211A]/75 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#F8F4EA]/15">
+                The Highest Glass Cafe · Nasogi Ridge
+              </span>
+
+              <div class="flex items-center gap-1.5 bg-[#24211A]/75 backdrop-blur-sm p-1 rounded-full border border-[#F8F4EA]/15">
+                <button
+                  type="button"
+                  data-hero-scene="/images/cafe/gmap-01.jpg"
+                  data-hero-label="The Highest Glass Cafe · Nasogi Ridge"
+                  class="px-3 py-1 rounded-full text-[11px] font-medium bg-[#F8F4EA] text-[#2A241E] transition-colors cursor-pointer"
+                >
+                  Cafe
+                </button>
+                <button
+                  type="button"
+                  data-hero-scene="/images/cafe/gmap-03.jpg"
+                  data-hero-label="Private Jacuzzi & Glass Sky-Roof Suite"
+                  class="px-3 py-1 rounded-full text-[11px] font-medium text-[#F8F4EA]/85 hover:text-[#F8F4EA] transition-colors cursor-pointer"
+                >
+                  Jacuzzi
+                </button>
+                <button
+                  type="button"
+                  data-hero-scene="/images/cafe/gmap-08.jpg"
+                  data-hero-label="270° Himalayan Snow-Peak Horizon"
+                  class="px-3 py-1 rounded-full text-[11px] font-medium text-[#F8F4EA]/85 hover:text-[#F8F4EA] transition-colors cursor-pointer"
+                >
+                  Peaks
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Cedar-Pine 4-Column Anchor Bar (Reference 1 signature bar) -->
+      <div class="hero-stagger mt-8 md:mt-10 rounded-2xl bg-[#333024] text-[#F8F4EA] border border-[#2A241E]/15 shadow-md overflow-hidden">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F8F4EA]/12">
+          <div class="px-6 py-4 text-center">
+            <p class="font-editorial text-lg sm:text-xl font-semibold text-[#F8F4EA]">Highest Cafe</p>
+            <p class="text-[11px] text-[#F1EAD8]/70 mt-0.5">270° snow-peak glass hall</p>
+          </div>
+          <div class="px-6 py-4 text-center">
+            <p class="font-editorial text-lg sm:text-xl font-semibold text-[#F8F4EA]">Glass Cabins</p>
+            <p class="text-[11px] text-[#F1EAD8]/70 mt-0.5">Private stargazing sky-roof</p>
+          </div>
+          <div class="px-6 py-4 text-center">
+            <p class="font-editorial text-lg sm:text-xl font-semibold text-[#F8F4EA]">In-Room Jacuzzi</p>
+            <p class="text-[11px] text-[#F1EAD8]/70 mt-0.5">Heated cedar-framed tubs</p>
+          </div>
+          <div class="px-6 py-4 text-center">
+            <p class="font-editorial text-lg sm:text-xl font-semibold text-[#E06D44]">Mon – Sun</p>
+            <p class="text-[11px] text-[#F1EAD8]/70 mt-0.5">8:00 AM – 10:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PHILOSOPHY & INTERACTIVE RITUAL DIAL: "The Art of Slowing Down" -->
+  <section id="philosophy" class="cream-texture py-20 md:py-28 border-b border-[#2A241E]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[#C84B2F] mb-3">
+            A Day Above Manali
+          </p>
+          <h2 class="font-editorial text-5xl sm:text-7xl lg:text-[84px] font-medium leading-[0.94] text-[#545136]">
+            The Art of <span class="italic text-[#C84B2F] font-semibold">Slowing Down</span>
+          </h2>
+        </div>
+        <p class="max-w-md text-sm sm:text-base text-[#685E52] leading-relaxed">
+          Tap a mountain hour below to see how light, aroma, and stillness shift across our ridge—from steaming morning tea to midnight stars over the jacuzzi.
+        </p>
+      </div>
+
+      <!-- Interactive Ritual Time Selector Pills -->
+      <div class="reveal-up flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Daily mountain rituals">
+        {RITUAL_MOMENTS.map((m, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-ritual-btn={m.id}
+            class={`px-4 sm:px-5 py-2.5 rounded-full border text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center gap-2 ${
+              idx === 0
+                ? 'bg-[#2A241E] text-[#F8F4EA] border-[#2A241E]'
+                : 'bg-[#F8F4EA] text-[#2A241E] border-[#2A241E]/15 hover:border-[#C84B2F]'
+            }`}
+          >
+            <span class="opacity-70">{m.time}</span>
+            <span class="font-editorial italic text-lg leading-none">{m.verb}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Ritual Detail Panels -->
+      {RITUAL_MOMENTS.map((m, idx) => (
+        <div
+          data-ritual-panel={m.id}
+          class={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center rounded-3xl border border-[#2A241E]/12 bg-[#F1EAD8]/70 p-5 sm:p-8 shadow-sm ${
+            idx === 0 ? '' : 'hidden'
+          }`}
+        >
+          <div class="lg:col-span-6 overflow-hidden rounded-2xl aspect-[4/3] relative group">
+            <img
+              src={m.image}
+              alt={m.headline}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute bottom-3 left-3 bg-[#24211A]/80 backdrop-blur-sm text-[#F8F4EA] px-3.5 py-1.5 rounded-full text-xs">
+              {m.mood}
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#2A241E]/12 pb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C84B2F]">{m.time} · {m.verb}</span>
+                <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#2A241E] mt-1">{m.headline}</h3>
+              </div>
+              <LineArt name={m.sketch} class="w-20 h-16 shrink-0 hidden sm:block" />
+            </div>
+
+            <p class="text-sm sm:text-base text-[#5E5449] leading-relaxed">
+              {m.description}
+            </p>
+
+            <div class="rounded-2xl bg-[#F8F4EA] border border-[#2A241E]/10 p-4 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-[#C84B2F]/12 text-[#C84B2F] flex items-center justify-center shrink-0 mt-0.5">
+                <Icon name="sparkles" size={16} />
+              </span>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-[#685E52] font-semibold">Recommended Pairing</p>
+                <p class="font-editorial text-xl font-semibold text-[#2A241E]">{m.pairing}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. OUR SPACES: Deep Cedar Pine Band (Rennoki-inspired + Interactive Explorer) -->
+  <section id="spaces" class="cedar-texture text-[#F1EAD8] py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left Sticky Intro & Space Selector List -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="reveal-up">
+          <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[#E06D44] mb-3">
+            4 Distinct Sanctuaries
+          </p>
+          <h2 class="font-editorial text-6xl sm:text-7xl lg:text-[84px] font-medium leading-[0.9] text-[#F8F4EA]">
+            Our<br />Spaces
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-[#F1EAD8]/75 leading-relaxed">
+            Find the corner that speaks to your soul—from heated glass jacuzzi cabins to our bamboo-ceiling mountain lounge.
+          </p>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          {SPACES.map((space, idx) => (
+            <button
+              type="button"
+              data-space-trigger={space.id}
+              class={`w-full text-left rounded-2xl border border-[#F1EAD8]/12 bg-[#24211A]/65 hover:bg-[#24211A] p-4 transition-all cursor-pointer flex items-center gap-4 ${
+                idx === 0 ? 'ring-2 ring-[#E06D44]' : 'opacity-70 hover:opacity-100'
+              }`}
+            >
+              <img
+                src={space.image}
+                alt={space.name}
+                class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#F1EAD8]/15"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-[#E06D44] font-semibold">{space.tag}</span>
+                  <span class="text-[11px] text-[#F1EAD8]/55">{space.capacity}</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-medium text-[#F8F4EA] truncate">{space.name}</h3>
+                <p class="text-xs text-[#F1EAD8]/65 truncate">{space.subtitle}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Live Interactive Space Spotlight -->
+      <div class="lg:col-span-7">
+        {SPACES.map((space, idx) => (
+          <div
+            data-space-detail={space.id}
+            class={`rounded-3xl border border-[#F1EAD8]/15 bg-[#24211A]/80 overflow-hidden shadow-2xl ${
+              idx === 0 ? '' : 'hidden'
+            }`}
+          >
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img
+                id={`space-main-img-${space.id}`}
+                src={space.image}
+                alt={space.name}
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#24211A] via-transparent to-transparent opacity-80"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span class="inline-block rounded-full bg-[#C84B2F] text-[#F8F4EA] text-[10px] font-semibold uppercase tracking-[0.2em] px-3 py-1 mb-2">
+                    {space.tag}
+                  </span>
+                  <h3 class="font-editorial text-3xl sm:text-5xl font-medium italic text-[#F8F4EA]">
+                    {space.name}
+                  </h3>
+                </div>
+                <span class="text-xs font-medium text-[#F1EAD8]/85 bg-[#24211A]/80 border border-[#F1EAD8]/20 rounded-full px-3.5 py-1.5">
+                  {space.priceHint}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <!-- Clickable Thumbnail Swapper -->
+              <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+                {space.gallery.map((thumb, tIdx) => (
+                  <button
+                    type="button"
+                    data-space-thumb={thumb}
+                    data-space-img-target={`space-main-img-${space.id}`}
+                    class={`shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                      tIdx === 0 ? 'border-[#E06D44]' : 'border-transparent opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={thumb} alt={`${space.name} view ${tIdx + 1}`} class="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+
+              <p class="text-sm sm:text-base text-[#F1EAD8]/80 leading-relaxed">
+                {space.description}
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#F1EAD8]/85">
+                {space.highlights.map((h) => (
+                  <li class="flex items-center gap-2">
+                    <span class="text-[#E06D44]"><Icon name="check" size={14} /></span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#F1EAD8]/12">
+                <span class="text-xs text-[#F1EAD8]/60">{SITE.checkInOut}</span>
+                <button
+                  type="button"
+                  data-open-booking
+                  data-booking-preset={space.id === 'glass-cafe' ? 'Cafe Window Table / Sunset Lounge' : 'Jacuzzi Glass Cabin Stay'}
+                  class="motion-btn inline-flex items-center gap-2 rounded-full bg-[#C84B2F] hover:bg-[#E06D44] text-[#F8F4EA] text-sm font-medium px-6 py-3 cursor-pointer transition-colors"
+                >
+                  <span>Enquire About {space.name.replace('The ', '')}</span>
+                  <Icon name="arrow-right" size={15} />
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDITORIAL MENU BOOK SPREAD (Reference 2 Layout) -->
+  <MenuBookDeck />
+
+  <!-- 5. EXPERIENCES AT URBAN MONK: Left-to-Right Sliding Unused Photo Stream -->
+  <section id="experiences" class="cedar-texture text-[#F1EAD8] py-20 md:py-26 overflow-hidden scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E06D44] mb-2">
+            Beyond the Plate &amp; Pillow
+          </p>
+          <h2 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-medium leading-[0.95] text-[#F8F4EA]">
+            Experiences at <span class="italic text-[#E06D44]">Urban Monk</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="text-xs sm:text-sm text-[#F1EAD8]/70 max-w-xs">
+            Hover any card to pause the reel, or click to inspect full-screen.
+          </p>
+          <button
+            type="button"
+            id="exp-toggle-play"
+            class="rounded-full border border-[#F1EAD8]/25 bg-[#24211A]/60 hover:border-[#E06D44] px-4 py-2 text-xs font-semibold text-[#F8F4EA] transition-colors cursor-pointer"
+          >
+            Pause Reel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continuous Left-to-Right Sliding Track (xPercent: -50 -> 0) -->
+    <div id="exp-marquee-wrap" class="relative w-full overflow-hidden py-2">
+      <!-- Subtle edge fades matching dark cedar background -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#333024] to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#333024] to-transparent z-10"></div>
+
+      <div id="exp-marquee-track" class="flex w-max">
+        {[0, 1].map((dup) => (
+          <div class="flex items-stretch gap-5 pr-5" aria-hidden={dup === 1 ? 'true' : 'false'}>
+            {EXPERIENCES.map((exp) => (
+              <button
+                type="button"
+                data-gallery-item
+                data-src={exp.image}
+                data-caption={exp.title}
+                data-note={`${exp.tag} · ${exp.detail}`}
+                class="exp-slide-card group relative w-[290px] sm:w-[340px] h-[410px] shrink-0 rounded-3xl overflow-hidden border border-[#F1EAD8]/15 bg-[#24211A] text-left shadow-xl hover:-translate-y-1.5 hover:border-[#E06D44]/65 transition-all duration-300 cursor-pointer"
+              >
+                <img
+                  src={exp.image}
+                  alt={exp.title}
+                  loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1B1813]/95 via-[#1B1813]/35 to-transparent"></div>
+
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                  <span class="rounded-full bg-[#24211A]/80 backdrop-blur-sm border border-[#F8F4EA]/15 text-[#E06D44] text-[10px] font-semibold uppercase tracking-[0.18em] px-3 py-1">
+                    {exp.num} · {exp.tag}
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-[#F8F4EA]/15 backdrop-blur-sm text-[#F8F4EA] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Icon name="plus" size={14} />
+                  </span>
+                </div>
+
+                <div class="relative z-10 h-full flex flex-col justify-end p-6">
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#F8F4EA] leading-tight">
+                    {exp.title}
+                  </h3>
+                  <p class="mt-1.5 text-xs text-[#F1EAD8]/82 leading-relaxed line-clamp-2">
+                    {exp.caption}
+                  </p>
+                  <p class="mt-3 pt-2.5 border-t border-[#F8F4EA]/15 text-[11px] font-medium text-[#E06D44]">
+                    {exp.detail}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. POSTCARDS FROM NASOGI: Polaroid Gallery + Lightbox -->
+  <section id="gallery" class="paper-texture py-20 md:py-28 border-b border-[#2A241E]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[#C84B2F] mb-2">
+            Real Guest &amp; Sanctuary Moments
+          </p>
+          <h2 class="font-editorial text-5xl sm:text-6xl font-medium text-[#2A241E] leading-none">
+            Postcards from <span class="italic text-[#C84B2F]">7,000 ft</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          {[
+            { id: 'all', label: 'All Moments' },
+            { id: 'cabins', label: 'Glass Cabins' },
+            { id: 'cafe', label: 'Cafe & Ridge' },
+            { id: 'food', label: 'Food & Table' },
+          ].map((f, idx) => (
+            <button
+              type="button"
+              data-gallery-filter={f.id}
+              class={`px-4 py-1.5 rounded-full border border-[#2A241E]/15 text-xs font-medium transition-colors cursor-pointer ${
+                idx === 0 ? 'bg-[#2A241E] text-[#F8F4EA]' : 'bg-[#F8F4EA] text-[#2A241E] hover:border-[#C84B2F]'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {GALLERY_PHOTOS.map((photo) => (
+          <button
+            type="button"
+            data-gallery-item
+            data-gallery-cat={photo.category}
+            data-src={photo.src}
+            data-caption={photo.caption}
+            data-note={photo.note}
+            class="group text-left bg-[#F8F4EA] p-2.5 pb-4 rounded-2xl border border-[#2A241E]/10 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+          >
+            <div class="overflow-hidden rounded-xl aspect-[4/3]">
+              <img
+                src={photo.src}
+                alt={photo.caption}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="pt-3 px-1">
+              <p class="font-editorial text-xl font-semibold text-[#2A241E] leading-tight">{photo.caption}</p>
+              <p class="font-hand text-lg text-[#C84B2F] leading-tight mt-0.5">{photo.note}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. GUEST REVIEWS & STORIES: Trust Breakdown + Spotlight Carousel + Verified Cards -->
+  <section id="reviews" class="cream-texture py-20 md:py-28 border-b border-[#2A241E]/10 scroll-mt-20">
+    <div id="reviews-carousel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Rating Summary Header -->
+      <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b border-[#2A241E]/12">
+        <div class="lg:col-span-6 space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C84B2F]">
+            Verified Guest Love · Google &amp; MakeMyTrip
+          </p>
+          <h2 class="font-editorial text-5xl sm:text-6xl font-semibold text-[#2A241E] leading-[0.95]">
+            Words from <span class="italic text-[#C84B2F]">the Ridge</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#685E52] max-w-lg">
+            Rated <strong class="text-[#2A241E]">4.7 ★ across 498 Google Reviews</strong> (436 five-star reviews) and <strong class="text-[#2A241E]">4.8 / 5</strong> on MakeMyTrip as a 2026 Unique Stay Finalist.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl border border-[#2A241E]/12 bg-[#F8F4EA] p-4 text-center">
+            <div class="flex items-center justify-center gap-1 text-[#C84B2F] mb-1">
+              <Icon name="star" size={16} />
+              <span class="font-editorial text-3xl font-bold text-[#2A241E]">{SITE.ratingGoogle}</span>
+            </div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#685E52]">{SITE.reviewsCountGoogle} Google Reviews</p>
+          </div>
+
+          <div class="rounded-2xl border border-[#2A241E]/12 bg-[#F8F4EA] p-4 text-center">
+            <div class="flex items-center justify-center gap-1 text-[#545136] mb-1">
+              <Icon name="mountain" size={16} />
+              <span class="font-editorial text-3xl font-bold text-[#2A241E]">{SITE.ratingMMT}</span>
+            </div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#685E52]">MakeMyTrip Rated</p>
+          </div>
+
+          <a
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="col-span-2 sm:col-span-1 rounded-2xl border border-[#C84B2F]/35 bg-[#C84B2F]/8 hover:bg-[#C84B2F] hover:text-[#F8F4EA] text-[#C84B2F] p-4 flex flex-col items-center justify-center text-center transition-colors"
+          >
+            <span class="font-editorial text-xl font-semibold">436 Five-Star</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider mt-0.5">Read on Maps →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Featured Auto-Rotating Quote Spotlight -->
+      <div class="max-w-4xl mx-auto text-center py-12">
+        <div class="relative min-h-[210px] flex items-center justify-center">
+          {GUEST_REVIEWS.map((rev, idx) => (
+            <blockquote
+              data-review-slide
+              class={`space-y-5 ${idx === 0 ? '' : 'hidden'}`}
+            >
+              <span class="inline-block text-[11px] uppercase tracking-[0.24em] text-[#C84B2F] font-semibold">
+                {rev.highlight} · Verified {rev.source} Guest
+              </span>
+              <p class="font-editorial text-2xl sm:text-4xl font-medium text-[#2A241E] leading-[1.32]">
+                “{rev.quote}”
+              </p>
+              <footer>
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#2A241E]">
+                  {rev.name}
+                </p>
+                <p class="text-xs text-[#685E52] mt-1">{rev.meta}</p>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+
+        <div class="mt-6 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            id="review-prev"
+            aria-label="Previous guest story"
+            class="w-10 h-10 rounded-full border border-[#2A241E]/20 hover:border-[#C84B2F] hover:text-[#C84B2F] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <Icon name="arrow-left" size={16} />
+          </button>
+
+          <div class="flex items-center gap-2">
+            {GUEST_REVIEWS.map((_, idx) => (
+              <button
+                type="button"
+                data-review-dot={idx}
+                aria-label={`View guest review ${idx + 1}`}
+                class={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  idx === 0 ? 'w-7 bg-[#C84B2F]' : 'w-2.5 bg-[#2A241E]/25'
+                }`}
+              ></button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            id="review-next"
+            aria-label="Next guest story"
+            class="w-10 h-10 rounded-full border border-[#2A241E]/20 hover:border-[#C84B2F] hover:text-[#C84B2F] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <Icon name="arrow-right" size={16} />
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Verified Review Cards Grid (Always Visible Social Proof) -->
+      <div class="stagger-grid grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+        {GUEST_REVIEWS.slice(0, 6).map((rev) => (
+          <article class="stagger-card rounded-2xl border border-[#2A241E]/12 bg-[#F8F4EA] p-6 flex flex-col justify-between shadow-xs hover:-translate-y-1 hover:border-[#C84B2F]/40 transition-all duration-300">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-0.5 text-[#C84B2F]">
+                  {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={13} />)}
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-[#F1EAD8] text-[#545136] border border-[#2A241E]/10">
+                  {rev.source}
+                </span>
+              </div>
+              <p class="font-editorial text-xl font-semibold text-[#2A241E]">{rev.highlight}</p>
+              <p class="text-xs sm:text-sm text-[#5E5449] leading-relaxed">“{rev.quote}”</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[#2A241E]/10 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-[#2A241E]">{rev.name}</p>
+                <p class="text-[11px] text-[#685E52]">{rev.meta}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. COMMON QUESTIONS & HONEST ARRIVAL GUIDE -->
+  <section id="faq" class="paper-texture py-20 md:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up text-center mb-14">
+        <h2 class="font-editorial text-5xl sm:text-7xl font-medium text-[#2A241E] leading-none">
+          Common <span class="italic text-[#C84B2F]">Questions</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[#685E52]">
+          Everything to know before climbing up to Nasogi Ridge.
+        </p>
+      </div>
+
+      <!-- Hairline Accordion (Rennoki-inspired) -->
+      <div class="divide-y divide-[#2A241E]/15 border-y border-[#2A241E]/15">
+        {FAQS.map((item, idx) => (
+          <div>
+            <button
+              type="button"
+              data-faq-trigger
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              aria-controls={`faq-panel-${idx}`}
+              class="w-full py-6 flex items-center justify-between gap-6 text-left group cursor-pointer"
+            >
+              <span class="font-editorial text-2xl sm:text-3xl font-medium text-[#2A241E] group-hover:text-[#C84B2F] transition-colors">
+                {item.q}
+              </span>
+              <span
+                data-faq-plus
+                class="shrink-0 text-[#2A241E]/70 group-hover:text-[#C84B2F] transition-transform duration-300"
+                style={idx === 0 ? 'transform: rotate(45deg);' : ''}
+              >
+                <Icon name="plus" size={20} />
+              </span>
+            </button>
+            <div
+              id={`faq-panel-${idx}`}
+              class={`pb-6 pr-8 text-sm sm:text-base text-[#5E5449] leading-relaxed ${idx === 0 ? '' : 'hidden'}`}
+            >
+              {item.a}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Honest Arrival Strip -->
+      <div class="reveal-up mt-12 rounded-3xl border border-[#2A241E]/12 bg-[#F8F4EA] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C84B2F]">
+            <Icon name="map-pin" size={14} />
+            <span>Finding Us in Nasogi, Manali</span>
+          </span>
+          <h3 class="font-editorial text-3xl font-semibold text-[#2A241E]">{SITE.shortAddress}</h3>
+          <p class="text-xs sm:text-sm text-[#685E52] max-w-xl">
+            1.3 km from Hadimba Devi Temple · ~3 km from Mall Road. Approaching the final hill lane? Call our hosts on <a href={SITE.phoneHref} class="text-[#C84B2F] font-semibold underline underline-offset-4">{SITE.phoneDisplay}</a> for smooth arrival directions.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="motion-btn inline-flex items-center gap-2 rounded-full border border-[#2A241E]/25 bg-[#F1EAD8] hover:border-[#2A241E] px-5 py-3 text-xs sm:text-sm font-semibold text-[#2A241E] transition-colors"
+          >
+            <Icon name="map-pin" size={15} />
+            <span>Open in Maps</span>
+          </a>
+          <button
+            type="button"
+            data-open-booking
+            class="motion-btn inline-flex items-center gap-2 rounded-full bg-[#C84B2F] hover:bg-[#B23E24] text-[#F8F4EA] px-5 py-3 text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
+          >
+            <span>Book Your Stay</span>
+            <Icon name="arrow-right" size={15} />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div
+    id="photo-lightbox"
+    class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-[#24211A]/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-3xl w-full bg-[#F8F4EA] rounded-3xl p-3 sm:p-4 shadow-2xl">
+      <button
+        type="button"
+        id="lightbox-close"
+        aria-label="Close photo preview"
+        class="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-[#24211A]/80 text-[#F8F4EA] hover:bg-[#C84B2F] flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <Icon name="x" size={18} />
+      </button>
+      <img id="lightbox-img" src="/images/cafe/gmap-01.jpg" alt="Urban Monk Manali gallery preview" class="w-full max-h-[72vh] object-contain rounded-2xl bg-[#24211A]" />
+      <div class="pt-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <p id="lightbox-caption" class="font-editorial text-2xl font-semibold text-[#2A241E]"></p>
+        <p id="lightbox-note" class="font-hand text-xl text-[#C84B2F]"></p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

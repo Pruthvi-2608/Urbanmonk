@@ -1,0 +1,78 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+  variant?: 'medallion' | 'mark';
+}
+const { size = 48, class: className = '', variant = 'medallion' } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 120 120"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-label="Urban Monk emblem — meditating monk above an infinity loop"
+>
+  {variant === 'medallion' && (
+    <>
+      <circle cx="60" cy="60" r="56" fill="#F8F4EA" stroke="#C84B2F" stroke-width="3.2" />
+      <circle cx="60" cy="60" r="50.5" stroke="#C84B2F" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="2.5 3.5" />
+    </>
+  )}
+
+  <!-- Subtle halo behind the monk -->
+  <circle cx="60" cy="34" r="18" fill="#E06D44" fill-opacity="0.14" />
+
+  <!-- Meditating Monk figure (inspired directly by the Urban Monk doorway sign) -->
+  <!-- Head -->
+  <circle cx="60" cy="31" r="10.5" fill="#F8F4EA" stroke="#2A241E" stroke-width="2.1" />
+  <!-- Peaceful closed eyes & calm smile -->
+  <path d="M55.2 30.8 Q57 32.4 58.6 30.8" stroke="#2A241E" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M61.4 30.8 Q63.2 32.4 64.8 30.8" stroke="#2A241E" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M58.4 35.2 Q60 36.6 61.6 35.2" stroke="#C84B2F" stroke-width="1.4" stroke-linecap="round" />
+  <!-- Tilak / third-eye dot -->
+  <circle cx="60" cy="26.5" r="1.2" fill="#C84B2F" />
+
+  <!-- Monk Robe / Torso & Crossed Legs -->
+  <path
+    d="M49 52 C49 44.5 53.5 41.5 60 41.5 C66.5 41.5 71 44.5 71 52 L73.5 60.5 C73.5 63 70 64.5 60 64.5 C50 64.5 46.5 63 46.5 60.5 Z"
+    fill="#C84B2F"
+    stroke="#2A241E"
+    stroke-width="1.9"
+    stroke-linejoin="round"
+  />
+  <!-- Robe fold drape -->
+  <path d="M53.5 43.5 L65.5 57.5" stroke="#F8F4EA" stroke-width="1.7" stroke-linecap="round" opacity="0.9" />
+  <!-- Hands in Dhyana / Namaste mudra -->
+  <path
+    d="M57.2 50.5 L60 46.5 L62.8 50.5 C63 52.8 61.8 54.5 60 54.5 C58.2 54.5 57 52.8 57.2 50.5 Z"
+    fill="#F8F4EA"
+    stroke="#2A241E"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Signature Terracotta Infinity Loop (∞) beneath the monk -->
+  <path
+    d="M60 77.5 C54.5 70.5 44.5 67.5 37.5 71.5 C31.2 75.1 31.2 84.9 37.5 88.5 C44.5 92.5 54.5 87.5 60 77.5 C65.5 67.5 75.5 62.5 82.5 66.5 C88.8 70.1 88.8 79.9 82.5 83.5 C75.5 87.5 65.5 84.5 60 77.5 Z"
+    transform="translate(0, 2)"
+    stroke="#C84B2F"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <path
+    d="M60 77.5 C54.5 70.5 44.5 67.5 37.5 71.5 C31.2 75.1 31.2 84.9 37.5 88.5 C44.5 92.5 54.5 87.5 60 77.5 C65.5 67.5 75.5 62.5 82.5 66.5 C88.8 70.1 88.8 79.9 82.5 83.5 C75.5 87.5 65.5 84.5 60 77.5 Z"
+    transform="translate(0, 2)"
+    stroke="#2A241E"
+    stroke-width="1.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    opacity="0.55"
+  />
+</svg>

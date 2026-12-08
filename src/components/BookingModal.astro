@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import UrbanMonkLogo from './UrbanMonkLogo.astro';
+import { SITE } from '../data/urbanmonk';
+---
+
+<div
+  id="booking-modal"
+  class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-[#24211A]/75 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="booking-modal-title"
+>
+  <div
+    id="booking-modal-card"
+    class="paper-texture relative w-full max-w-lg rounded-3xl border border-[#2A241E]/15 shadow-2xl p-6 sm:p-8 text-[#2A241E]"
+  >
+    <button
+      type="button"
+      id="close-booking-modal"
+      aria-label="Close booking dialog"
+      class="absolute top-5 right-5 w-9 h-9 rounded-full border border-[#2A241E]/15 bg-[#F8F4EA] hover:bg-[#C84B2F] hover:text-[#F8F4EA] flex items-center justify-center transition-colors cursor-pointer"
+    >
+      <Icon name="x" size={16} />
+    </button>
+
+    <div class="flex items-center gap-3 mb-5">
+      <UrbanMonkLogo size={44} />
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C84B2F]">Nasogi Ridge · Manali</p>
+        <h3 id="booking-modal-title" class="font-editorial text-3xl font-semibold leading-tight">
+          Reserve Your <span class="italic text-[#C84B2F]">Pause</span>
+        </h3>
+      </div>
+    </div>
+
+    <form id="booking-enquiry-form" class="space-y-4">
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="cursor-pointer">
+          <input type="radio" name="bookingType" value="Jacuzzi Glass Cabin Stay" checked class="peer sr-only" />
+          <div class="rounded-2xl border border-[#2A241E]/15 bg-[#F8F4EA] px-3.5 py-3 text-center peer-checked:border-[#C84B2F] peer-checked:bg-[#C84B2F]/10 transition-colors">
+            <span class="block font-editorial text-lg font-semibold">Jacuzzi Cabin</span>
+            <span class="block text-[11px] text-[#685E52]">Private heated tub</span>
+          </div>
+        </label>
+        <label class="cursor-pointer">
+          <input type="radio" name="bookingType" value="Mountain-View Glass Cabin" class="peer sr-only" />
+          <div class="rounded-2xl border border-[#2A241E]/15 bg-[#F8F4EA] px-3.5 py-3 text-center peer-checked:border-[#C84B2F] peer-checked:bg-[#C84B2F]/10 transition-colors">
+            <span class="block font-editorial text-lg font-semibold">Glass Cabin</span>
+            <span class="block text-[11px] text-[#685E52]">Skylight mountain view</span>
+          </div>
+        </label>
+      </div>
+
+      <label class="cursor-pointer block">
+        <input type="radio" name="bookingType" value="Cafe Window Table / Sunset Lounge" class="peer sr-only" />
+        <div class="rounded-2xl border border-[#2A241E]/15 bg-[#F8F4EA] px-4 py-2.5 flex items-center justify-between peer-checked:border-[#C84B2F] peer-checked:bg-[#C84B2F]/10 transition-colors">
+          <span class="font-editorial text-lg font-semibold">Just Visiting the Cafe? Reserve a Mountain Table</span>
+          <span class="text-xs text-[#C84B2F] font-semibold">8 AM – 10 PM</span>
+        </div>
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#685E52] mb-1">Your Name</label>
+          <input
+            type="text"
+            name="guestName"
+            required
+            placeholder="e.g. Aarav & Meera"
+            class="w-full rounded-xl border border-[#2A241E]/15 bg-[#F8F4EA] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C84B2F]"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#685E52] mb-1">Dates / Guests</label>
+          <input
+            type="text"
+            name="dates"
+            placeholder="e.g. 24–26 Dec · 2 Adults"
+            class="w-full rounded-xl border border-[#2A241E]/15 bg-[#F8F4EA] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C84B2F]"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-[#685E52] mb-1">Special Request (Optional)</label>
+        <input
+          type="text"
+          name="notes"
+          placeholder="Anniversary setup, bonfire, or late arrival..."
+          class="w-full rounded-xl border border-[#2A241E]/15 bg-[#F8F4EA] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C84B2F]"
+        />
+      </div>
+
+      <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+        <button
+          type="submit"
+          class="motion-btn flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#C84B2F] hover:bg-[#B23E24] text-[#F8F4EA] font-semibold text-sm px-5 py-3 shadow-sm cursor-pointer transition-colors"
+        >
+          <Icon name="whatsapp" size={16} />
+          <span>Send on WhatsApp</span>
+        </button>
+        <a
+          href={SITE.phoneHref}
+          class="motion-btn inline-flex items-center justify-center gap-2 rounded-full border border-[#2A241E]/20 bg-[#F8F4EA] hover:border-[#2A241E] text-[#2A241E] font-semibold text-sm px-5 py-3 transition-colors"
+        >
+          <Icon name="phone" size={15} />
+          <span>Call Host</span>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

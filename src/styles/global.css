@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette sampled from the Urban Monk circular sign (#C84B2F / #F1EAD8) & Manali cedar cabins (#24211A / #333024) */
+  --color-um-paper: #f1ead8;
+  --color-um-cream: #f8f4ea;
+  --color-um-parchment: #e4d9c3;
+  --color-um-cedar: #24211a;
+  --color-um-pine: #333024;
+  --color-um-moss: #545136;
+  --color-um-terracotta: #c84b2f;
+  --color-um-saffron: #e06d44;
+  --color-um-gold: #c99a52;
+  --color-um-ink: #2a241e;
+  --color-um-muted: #685e52;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif-italic: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    color: var(--color-um-ink);
+    background-color: var(--color-um-paper);
+    overflow-x: hidden;
+    max-width: 100%;
+    scroll-behavior: auto;
+  }
+
+  ::selection {
+    background-color: #c84b2f;
+    color: #f8f4ea;
+  }
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Tactile handmade paper grain texture inspired by Rennoki */
+.paper-texture {
+  background-color: var(--color-um-paper);
+  background-image:
+    radial-gradient(at 18% 12%, rgba(224, 109, 68, 0.08) 0px, transparent 52%),
+    radial-gradient(at 85% 22%, rgba(84, 81, 54, 0.07) 0px, transparent 48%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+.cream-texture {
+  background-color: var(--color-um-cream);
+  background-image:
+    radial-gradient(at 78% 15%, rgba(200, 75, 47, 0.05) 0px, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoiseLight'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoiseLight)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.cedar-texture {
+  background-color: var(--color-um-pine);
+  background-image:
+    radial-gradient(at 15% 20%, rgba(200, 75, 47, 0.11) 0px, transparent 48%),
+    radial-gradient(at 88% 82%, rgba(201, 154, 82, 0.08) 0px, transparent 52%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cedarNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cedarNoise)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Custom subtle scrollbars for horizontal deck */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Line-art stroke animation helper */
+.ink-draw path,
+.ink-draw circle,
+.ink-draw line,
+.ink-draw rect,
+.ink-draw polyline,
+.ink-draw ellipse {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
